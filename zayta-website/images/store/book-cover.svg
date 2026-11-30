@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 900" role="img" aria-labelledby="title description">
+  <title id="title">TO WIN by ZAYTA</title>
+  <desc id="description">A dark blue TO WIN book cover with a cyan geometric pattern.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#101c29"/>
+      <stop offset="1" stop-color="#05080c"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" x2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#638bff"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="900" fill="url(#background)"/>
+  <path d="M470 0h230v430L260 900H0v-95z" fill="#22d3ee" opacity=".08"/>
+  <path d="M0 704 555 149M84 900 700 284M390 900 700 590" stroke="url(#glow)" stroke-width="2" opacity=".65"/>
+  <rect x="68" y="70" width="564" height="760" fill="none" stroke="#22d3ee" opacity=".45"/>
+  <text x="100" y="155" fill="#22d3ee" font-family="Arial,sans-serif" font-size="24" letter-spacing="7">ZAYTA BOOKS</text>
+  <text x="100" y="445" fill="#e9f0f7" font-family="Arial,sans-serif" font-size="70" font-weight="700">TO WIN</text>
+  <text x="100" y="770" fill="#e9f0f7" font-family="Arial,sans-serif" font-size="24" letter-spacing="5">NIXON JOHN</text>
+</svg>

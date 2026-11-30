@@ -1,0 +1,37 @@
+.store-page{--store-accent:#22d3ee}
+.store-hero{position:relative;min-height:72svh;display:flex;align-items:center;padding:9rem 0 5rem;border-bottom:1px solid var(--line);overflow:hidden}
+.store-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 45%,color-mix(in srgb,var(--store-accent) 15%,transparent),transparent 55%)}
+.store-hero .wrap{position:relative}
+.store-hero h1{max-width:12ch;margin:1.2rem 0}
+.store-hero h1 em{font-style:normal;color:var(--store-accent)}
+.store-hero .lead{margin-bottom:2rem}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.product-card{display:flex;flex-direction:column;background:var(--bg);min-width:0}
+.product-image{width:100%;height:220px;object-fit:cover;background:var(--panel)}
+.product-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:1.5rem;gap:.8rem}
+.product-content h3{font-size:1.45rem}
+.product-price{color:var(--store-accent);font-size:1.25rem;font-weight:600}
+.product-description{color:var(--mu);font-size:.95rem;flex:1}
+.product-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.product-actions .btn{font-size:.9rem;padding:.7rem 1rem;margin:0}
+.course-section{background:var(--panel);border-block:1px solid var(--line)}
+.course-coming-soon{min-height:220px;display:grid;place-content:center;justify-items:center;gap:1rem;border:1px solid var(--line);background:var(--bg);text-align:center;padding:2rem}
+.course-coming-soon p{color:var(--store-accent);font-size:clamp(1.2rem,3vw,2rem);font-weight:600;letter-spacing:.04em}
+.store-note{padding:3rem 0;background:var(--panel)}
+.store-note .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.store-note p{max-width:65ch;color:var(--mu)}
+.product-detail{padding-top:9rem}
+.detail-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.detail-top h1{font-size:clamp(2.4rem,5vw,4.5rem);margin:1rem 0}
+.detail-top .lead{margin:1rem 0 1.5rem}
+.detail-image{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);background:var(--panel)}
+.detail-price{font-size:1.5rem;color:var(--store-accent);font-weight:600}
+.detail-content{max-width:900px;margin:4rem auto 0}
+.detail-section{padding:2rem 0;border-top:1px solid var(--line)}
+.detail-section h2{font-size:1.7rem;margin-bottom:1rem}
+.detail-section p,.detail-section ul{color:var(--mu)}
+.book-preface{white-space:pre-line}
+.detail-section ul{padding-left:1.3rem}
+.detail-section li+li{margin-top:.6rem}
+.detail-footnote{margin-top:2rem;padding:1.2rem;border:1px solid var(--line);background:var(--panel);color:var(--mu)}
+@media(max-width:760px){.detail-top{grid-template-columns:1fr}.detail-image{grid-row:1;max-height:360px}.product-detail{padding-top:7rem}}

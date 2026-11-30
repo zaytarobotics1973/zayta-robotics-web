@@ -1,6 +1,11 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const siteBase = new URL('./', $('script[src$="script.js"]')?.src || location.href);
+  const siteUrl = path => {
+    const url = new URL(path, siteBase);
+    return `${url.pathname}${url.search}${url.hash}`;
+  };
   const hd = $('#hd'), mt = $('.mt'), nav = $('.nav');
   let navCloseTimer;
   const closeNav = () => {
@@ -49,25 +54,29 @@
   $$('.yr').forEach(e => e.textContent = new Date().getFullYear());
 
   const assistantPages = [
-    'index.html', 'about-us.html', 'robotics.html', 'ai-solutions.html', 'academy.html',
-    'digital.html', 'automation.html', 'business-solutions.html', 'agriculture.html',
-    'smart-home.html', 'technologies.html', 'careers.html', 'blog.html',
-    'blog-ai-agents.html', 'blog-generative-ai.html', 'blog-responsible-ai.html'
+    'index.html', 'pages/company/about-us.html', 'pages/divisions/robotics.html',
+    'pages/divisions/ai-solutions.html', 'pages/divisions/academy.html',
+    'pages/divisions/digital.html', 'pages/divisions/automation.html',
+    'pages/divisions/business-solutions.html', 'pages/divisions/agriculture.html',
+    'pages/divisions/smart-home.html', 'pages/divisions/technologies.html',
+    'pages/careers/careers.html', 'pages/blog/blog.html',
+    'pages/blog/blog-ai-agents.html', 'pages/blog/blog-generative-ai.html',
+    'pages/blog/blog-responsible-ai.html'
   ];
   const assistantFallbackKnowledge = [
-    { title: 'About ZAYTA', content: 'ZAYTA Robotics and Technologies is a technology company based in Kottarakara, Kerala. Its nine divisions are Robotics, AI Solutions, Academy, Digital, Automation, Business Solutions, Agriculture, Smart Home and Technologies. The team designs practical solutions and helps people and organisations learn, adapt and grow.', href: 'about-us.html' },
-    { title: 'Contact ZAYTA', content: 'Contact the ZAYTA team by email at zaytarobotics@gmail.com or phone at +91 62828 69130. The office is in Pulamon P.O, Kottarakara, Kollam, Kerala 691531, India. You can also send an enquiry through WhatsApp.', href: 'index.html#contact' },
-    { title: 'ZAYTA Robotics', content: 'ZAYTA Robotics builds kids robots, purpose-built prototypes, basic robot models and build-it-yourself robotics kits with controllers, sensors and actuators. The team also supports guided and custom projects for students, schools, colleges and innovators.', href: 'robotics.html' },
-    { title: 'ZAYTA AI Solutions', content: 'ZAYTA AI Solutions helps organisations automate enquiries, follow-ups, data entry and reporting with AI assistants. Services also include company setup and registration, websites and CRM, marketing support, staffing and specialists.', href: 'ai-solutions.html' },
-    { title: 'ZAYTA Academy', content: 'ZAYTA Academy offers hands-on learning in robotics, electronics, sensors, AI, automation, Python and digital marketing. Students can ask about courses, certification, internships, working alongside the team and placement assistance.', href: 'academy.html' },
-    { title: 'ZAYTA Digital', content: 'ZAYTA Digital provides responsive websites, digital marketing and SEO, Meta, Google and YouTube advertising, video production, hosting, upgrades and maintenance, and complete marketing support.', href: 'digital.html' },
-    { title: 'ZAYTA Automation', content: 'ZAYTA Automation designs and installs home automation, IoT and smart-device control, farming automation, schedules and timers, device management, and system commissioning for homes, farms and businesses.', href: 'automation.html' },
-    { title: 'ZAYTA Business Solutions', content: 'ZAYTA Business Solutions supports businesses with branding, marketing, content and campaigns, consultancy and practical guidance on technology, automation and growth.', href: 'business-solutions.html' },
-    { title: 'ZAYTA Agriculture', content: 'ZAYTA Agriculture develops automated pod cultures and compact house-farming systems. These systems manage humidity, lighting and irrigation, monitor growing conditions and support fresh vegetables and greens in smaller spaces.', href: 'agriculture.html' },
-    { title: 'ZAYTA Smart Home', content: 'ZAYTA Smart Home brings together home automation, smart agri-tech for polyhouse, hydroponic and aquaponic growing, solar generation and battery management, connected security and unified controls.', href: 'smart-home.html' },
-    { title: 'ZAYTA Technologies', content: 'ZAYTA Technologies works on custom industrial and commercial robotics, turnkey integration, IoT and smart automation, intelligent security, precision farming and renewable energy, AI and control applications, prototypes and automation consulting.', href: 'technologies.html' },
-    { title: 'Careers and internships', content: 'Students can enquire about internships and practical experience with ZAYTA. The team also welcomes enquiries from people interested in working with them across robotics, embedded systems, AI, software, IoT, automation, digital media, business support and smart agriculture. Email zaytarobotics@gmail.com with a short introduction, interests, relevant skills or projects and availability.', href: 'careers.html' },
-    { title: 'ZAYTA Blog and advertising', content: 'The ZAYTA Blog has sample explainers about AI agents, generative AI and responsible AI. For sponsored features or website advertising partnerships, contact zaytarobotics@gmail.com. Current blog posts are educational samples, not dated breaking-news updates.', href: 'blog.html' }
+    { title: 'About ZAYTA', content: 'ZAYTA Robotics and Technologies is a technology company based in Kottarakara, Kerala. Its nine divisions are Robotics, AI Solutions, Academy, Digital, Automation, Business Solutions, Agriculture, Smart Home and Technologies. The team designs practical solutions and helps people and organisations learn, adapt and grow.', href: siteUrl('pages/company/about-us.html') },
+    { title: 'Contact ZAYTA', content: 'Contact the ZAYTA team by email at info.zaytarobotics@gmail.com or phone at +91 62828 69130. The office is in Pulamon P.O, Kottarakara, Kollam, Kerala 691531, India. You can also send an enquiry through WhatsApp.', href: siteUrl('index.html#contact') },
+    { title: 'ZAYTA Robotics', content: 'ZAYTA Robotics builds kids robots, purpose-built prototypes, basic robot models and build-it-yourself robotics kits with controllers, sensors and actuators. The team also supports guided and custom projects for students, schools, colleges and innovators.', href: siteUrl('pages/divisions/robotics.html') },
+    { title: 'ZAYTA AI Solutions', content: 'ZAYTA AI Solutions helps organisations automate enquiries, follow-ups, data entry and reporting with AI assistants. Services also include company setup and registration, websites and CRM, marketing support, staffing and specialists.', href: siteUrl('pages/divisions/ai-solutions.html') },
+    { title: 'ZAYTA Academy', content: 'ZAYTA Academy offers hands-on learning in robotics, electronics, sensors, AI, automation, Python and digital marketing. Students can ask about courses, certification, internships, working alongside the team and placement assistance.', href: siteUrl('pages/divisions/academy.html') },
+    { title: 'ZAYTA Digital', content: 'ZAYTA Digital provides responsive websites, digital marketing and SEO, Meta, Google and YouTube advertising, video production, hosting, upgrades and maintenance, and complete marketing support.', href: siteUrl('pages/divisions/digital.html') },
+    { title: 'ZAYTA Automation', content: 'ZAYTA Automation designs and installs home automation, IoT and smart-device control, farming automation, schedules and timers, device management, and system commissioning for homes, farms and businesses.', href: siteUrl('pages/divisions/automation.html') },
+    { title: 'ZAYTA Business Solutions', content: 'ZAYTA Business Solutions supports businesses with branding, marketing, content and campaigns, consultancy and practical guidance on technology, automation and growth.', href: siteUrl('pages/divisions/business-solutions.html') },
+    { title: 'ZAYTA Agriculture', content: 'ZAYTA Agriculture develops automated pod cultures and compact house-farming systems. These systems manage humidity, lighting and irrigation, monitor growing conditions and support fresh vegetables and greens in smaller spaces.', href: siteUrl('pages/divisions/agriculture.html') },
+    { title: 'ZAYTA Smart Home', content: 'ZAYTA Smart Home brings together home automation, smart agri-tech for polyhouse, hydroponic and aquaponic growing, solar generation and battery management, connected security and unified controls.', href: siteUrl('pages/divisions/smart-home.html') },
+    { title: 'ZAYTA Technologies', content: 'ZAYTA Technologies works on custom industrial and commercial robotics, turnkey integration, IoT and smart automation, intelligent security, precision farming and renewable energy, AI and control applications, prototypes and automation consulting.', href: siteUrl('pages/divisions/technologies.html') },
+    { title: 'Careers and internships', content: 'Students can enquire about internships and practical experience with ZAYTA. The team also welcomes enquiries from people interested in working with them across robotics, embedded systems, AI, software, IoT, automation, digital media, business support and smart agriculture. Email info.zaytarobotics@gmail.com with a short introduction, interests, relevant skills or projects and availability.', href: siteUrl('pages/careers/careers.html') },
+    { title: 'ZAYTA Blog and advertising', content: 'The ZAYTA Blog has sample explainers about AI agents, generative AI and responsible AI. For sponsored features or website advertising partnerships, contact info.zaytarobotics@gmail.com. Current blog posts are educational samples, not dated breaking-news updates.', href: siteUrl('pages/blog/blog.html') }
   ];
   const assistantButton = document.createElement('button');
   assistantButton.className = 'assistant-launcher';
@@ -112,7 +121,7 @@
   const getAssistantKnowledge = () => {
     if (!assistantKnowledge) {
       assistantKnowledge = Promise.all(assistantPages.map(async path => {
-        const response = await fetch(new URL(path, `${location.origin}/`));
+        const response = await fetch(new URL(path, siteBase));
         if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
         const page = new DOMParser().parseFromString(await response.text(), 'text/html');
         const main = $('main', page);
@@ -125,7 +134,7 @@
           return {
             title: heading ? heading.textContent.trim() : pageTitle,
             content,
-            href: `${path}${section.id ? `#${encodeURIComponent(section.id)}` : ''}`
+            href: `${siteUrl(path)}${section.id ? `#${encodeURIComponent(section.id)}` : ''}`
           };
         }).filter(section => section.content.length > 40);
       })).then(pages => pages.flat()).catch(error => {
@@ -177,13 +186,13 @@
           if (words.some(word => word.length > 3 && (word.startsWith(term) || term.startsWith(word)))) return total + 0.6;
           return total;
         }, 0);
-        const pageBoost = careerIntent && section.href.startsWith('careers.html') ? 4 : 0;
+        const pageBoost = careerIntent && section.href.startsWith(siteUrl('pages/careers/careers.html')) ? 4 : 0;
         return { ...section, score: score + pageBoost };
       }).filter(section => section.score > 0).sort((a, b) => b.score - a.score);
 
       if (!matches.length || matches[0].score < 1) {
         showAssistantAnswer(pending, 'I’m not sure about that detail, and I don’t want to guess. I can help with ZAYTA’s services, divisions, internships or contact information—or connect you with the team.');
-        addAssistantLink(pending, 'Email ZAYTA', 'mailto:zaytarobotics@gmail.com');
+        addAssistantLink(pending, 'Email ZAYTA', 'mailto:info.zaytarobotics@gmail.com');
         addAssistantLink(pending, 'WhatsApp', 'https://wa.me/916282869130');
         return;
       }
@@ -202,13 +211,13 @@
       const contact = document.createElement('div');
       contact.className = 'assistant-related';
       contact.textContent = 'Would you prefer to speak with our team?';
-      addAssistantLink(contact, 'Contact the team', 'mailto:zaytarobotics@gmail.com');
+      addAssistantLink(contact, 'Contact the team', 'mailto:info.zaytarobotics@gmail.com');
       assistantLog.append(contact);
       assistantLog.scrollTop = assistantLog.scrollHeight;
     } catch (error) {
       console.error('ZAYTA assistant could not search website content:', error);
       showAssistantAnswer(pending, 'I’m sorry, I couldn’t look that up just now. The ZAYTA team can still help you directly:');
-      addAssistantLink(pending, 'Email ZAYTA', 'mailto:zaytarobotics@gmail.com');
+      addAssistantLink(pending, 'Email ZAYTA', 'mailto:info.zaytarobotics@gmail.com');
       addAssistantLink(pending, 'WhatsApp', 'https://wa.me/916282869130');
     }
   };

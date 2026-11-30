@@ -1,5 +1,25 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/about-us", "destination": "/pages/company/about-us", "permanent": true },
+    { "source": "/nixon-john", "destination": "/pages/company/nixon-john", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/pages/legal/privacy-policy", "permanent": true },
+    { "source": "/robotics", "destination": "/pages/divisions/robotics", "permanent": true },
+    { "source": "/ai-solutions", "destination": "/pages/divisions/ai-solutions", "permanent": true },
+    { "source": "/academy", "destination": "/pages/divisions/academy", "permanent": true },
+    { "source": "/digital", "destination": "/pages/divisions/digital", "permanent": true },
+    { "source": "/automation", "destination": "/pages/divisions/automation", "permanent": true },
+    { "source": "/business-solutions", "destination": "/pages/divisions/business-solutions", "permanent": true },
+    { "source": "/agriculture", "destination": "/pages/divisions/agriculture", "permanent": true },
+    { "source": "/smart-home", "destination": "/pages/divisions/smart-home", "permanent": true },
+    { "source": "/technologies", "destination": "/pages/divisions/technologies", "permanent": true },
+    { "source": "/careers", "destination": "/pages/careers/careers", "permanent": true },
+    { "source": "/blog", "destination": "/pages/blog/blog", "permanent": true },
+    { "source": "/blog-ai-agents", "destination": "/pages/blog/blog-ai-agents", "permanent": true },
+    { "source": "/blog-generative-ai", "destination": "/pages/blog/blog-generative-ai", "permanent": true },
+    { "source": "/blog-responsible-ai", "destination": "/pages/blog/blog-responsible-ai", "permanent": true },
+    { "source": "/zecr-01", "destination": "/pages/projects/zecr-01", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
